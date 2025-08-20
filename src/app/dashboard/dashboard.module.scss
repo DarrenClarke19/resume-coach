@@ -1,0 +1,261 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
+
+// Header
+.header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-primary);
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+// Section Styles
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+// Stats Grid
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.statCard {
+  padding: var(--spacing-lg);
+  transition: transform var(--transition-fast);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.statHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.statIcon {
+  font-size: 2rem;
+}
+
+.statChange {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+
+  &--positive {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success-500);
+  }
+
+  &--negative {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--error-500);
+  }
+}
+
+.statContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.statTitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+// Recent Resumes
+.resumesCard {
+  padding: 0;
+}
+
+.resumesList {
+  display: flex;
+  flex-direction: column;
+}
+
+.resumeItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-primary);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: var(--bg-tertiary);
+  }
+}
+
+.resumeInfo {
+  flex: 1;
+}
+
+.resumeName {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  color: var(--text-primary);
+}
+
+.resumeModified {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.resumeStats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+}
+
+.resumeStatus {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  text-transform: capitalize;
+
+  &--active {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success-500);
+  }
+
+  &--draft {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--warning-500);
+  }
+}
+
+.resumeViews {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+// Charts
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: var(--spacing-lg);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartCard {
+  padding: var(--spacing-lg);
+  text-align: center;
+}
+
+.chartTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-primary);
+}
+
+.chartPlaceholder {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  height: 200px;
+  margin-bottom: var(--spacing-md);
+}
+
+.chartBar {
+  width: 30px;
+  background: linear-gradient(to top, var(--primary-400), var(--primary-600));
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+
+  &:hover {
+    transform: scaleY(1.1);
+  }
+}
+
+.chartLabel {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.pieChart {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto var(--spacing-md);
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--primary-400) 0deg 270deg,
+    var(--bg-tertiary) 270deg 360deg
+  );
+}
+
+.pieSlice {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--primary-400);
+  clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 50% 100%);
+}
+
+.pieCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background-color: var(--bg-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--bg-primary);
+}
+
+.piePercentage {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+} 
